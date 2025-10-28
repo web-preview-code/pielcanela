@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto | Piel Canela - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Inicio">
+          <img src="assets/logo.png" alt="Piel Canela" class="brand-logo"/>
+        </a>
+      </div>
+      <form id="searchForm" class="search" onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        <button type="button">Buscar</button>
+      </form>
+      <div class="actions">
+        <button class="icon" id="favoritesBtn" title="Favoritos">
+          <span>❤</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button class="icon" id="cartBtn" title="Carrito">
+          <span>🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section container" id="productDetail">
+    <div class="product-detail">
+      <div class="media">
+        <img id="pdImg" alt="" />
+      </div>
+      <div class="info">
+        <h1 id="pdTitle" class="pd-title"></h1>
+        <div id="pdBrand" class="brand-tag"></div>
+        <div class="pd-price"><span id="pdOld"></span><span id="pdPrice"></span></div>
+        <div class="qty-row">
+          <label for="pdQty">Cantidad</label>
+          <div class="stepper" aria-label="Cantidad">
+            <button type="button" id="pdMinus" aria-label="Menos">−</button>
+            <input id="pdQty" type="number" min="1" value="1">
+            <button type="button" id="pdPlus" aria-label="Más">+</button>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button type="button" id="pdAdd" class="btn large">Añadir al carrito</button>
+          <a id="pdWhatsapp" class="btn ghost large" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+        <div class="pd-badges">
+          <div class="badge-item">🚚 Envíos a toda Bolivia</div>
+          <div class="badge-item">✅ Productos originales</div>
+          <div class="badge-item">🛡️ Garantía de compra</div>
+        </div>
+        <div id="pdMeta" class="pd-meta"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="productInfo">
+    <nav class="tabs" id="pdTabs" aria-label="Información de producto">
+      <button class="active" data-tab="sobre">Sobre el Producto</button>
+      <button data-tab="piel">Tipo de piel</button>
+      <button data-tab="uso">Modo de Uso</button>
+      <button data-tab="comp">Composición</button>
+    </nav>
+    <div class="tab-panels">
+      <div class="panel" id="tab-sobre"></div>
+      <div class="panel" id="tab-piel" hidden></div>
+      <div class="panel" id="tab-uso" hidden></div>
+      <div class="panel" id="tab-comp" hidden></div>
+    </div>
+  </section>
+
+  <section class="section container" id="related">
+    <h2>Productos Relacionados</h2>
+    <div class="cards" id="pdRelated"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container copyright">© 2025 Piel Canela | Demo</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

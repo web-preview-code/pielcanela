@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda | Piel Canela - Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Inicio">
+          <img src="assets/logo.png" alt="Piel Canela" class="brand-logo"/>
+        </a>
+      </div>
+      <form id="searchForm" class="search" onsubmit="return false;">
+        <input id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+        <button type="button">Buscar</button>
+      </form>
+      <div class="actions">
+        <button class="icon" id="favoritesBtn" title="Favoritos">
+          <span>❤</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button class="icon" id="cartBtn" title="Carrito">
+          <span>🛒</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu container">
+      <div class="dropdown"><a class="dropbtn" href="index.html#beneficios">Información</a></div>
+      <div class="dropdown"><a class="dropbtn" href="offers.html">Ofertas</a></div>
+      <div class="dropdown"><a class="dropbtn" href="products.html?cat=Facial">Facial</a></div>
+      <div class="dropdown"><a class="dropbtn" href="products.html?cat=Corporal">Corporal</a></div>
+      <div class="dropdown"><a class="dropbtn" href="products.html?cat=Maquillaje">Maquillaje</a></div>
+      <div class="dropdown"><a class="dropbtn" href="products.html?cat=Suplemento">Suplementos</a></div>
+    </nav>
+  </header>
+
+  
+
+  <section class="section container" id="tienda-listing">
+    <h2>Tienda</h2>
+    <div class="offers-layout">
+      <aside class="filters">
+        <div class="panel">
+          <h4>Buscar…</h4>
+          <input id="productsSearch" type="search" placeholder="Buscar…" aria-label="Buscar en productos">
+        </div>
+        <div class="panel">
+          <h4>Filtrar por marca</h4>
+          <div id="productsBrands" class="checks"></div>
+        </div>
+        <div class="panel">
+          <h4>Filtrar por precio</h4>
+          <label class="muted" for="productsPriceMin">Mínimo</label>
+          <input id="productsPriceMin" type="range" min="0" max="1000" step="1" aria-label="Precio mínimo">
+          <label class="muted" for="productsPriceMax">Máximo</label>
+          <input id="productsPriceMax" type="range" min="0" max="1000" step="1" aria-label="Precio máximo">
+          <div id="productsPriceVal" class="muted">Bs.0 - Bs.0</div>
+        </div>
+      </aside>
+      <main>
+        <div id="productsChips" class="chips"></div>
+        <div class="toolbar">
+          <span id="productsCount">0 resultados</span>
+          <div class="sorter">
+            <label for="productsSort" class="muted">Ordenar:</label>
+            <select id="productsSort">
+              <option value="relevance">Relevancia</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="alpha_asc">Alfabético A–Z</option>
+              <option value="alpha_desc">Alfabético Z–A</option>
+            </select>
+          </div>
+        </div>
+        <div class="cards" id="productsListingGrid"></div>
+        <div class="center"><nav class="pagination" id="productsPagination" aria-label="Paginación"></nav></div>
+      </main>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container copyright">© 2025 Piel Canela | Demo</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

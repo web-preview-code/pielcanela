@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post | Piel Canela</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .post-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:flex-start}
+    .post-hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+    .post-meta{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+    .post-media img{width:100%;border-radius:12px;object-fit:cover}
+    .post-body{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+    .share{display:flex;gap:8px;margin-top:16px}
+    .share a{padding:8px 10px;border-radius:8px;background:#e2e8f0;text-decoration:none;color:#0f172a;font-weight:600;font-size:13px}
+    @media(max-width:900px){.post-wrap{grid-template-columns:1fr}.post-media{order:-1}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Piel Canela" class="brand-logo"/>
+        <span>Piel Canela</span>
+      </div>
+      <form class="search" onsubmit="event.preventDefault()">
+        <input type="search" placeholder="Buscar en el blog...">
+        <button type="button" onclick="location.href='blog.html'">Volver al blog</button>
+      </form>
+      <div class="actions">
+        <a class="btn ghost" href="index.html">Inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="post-wrap">
+      <section>
+        <div class="post-hero">
+          <h1 id="postTitle">Título</h1>
+          <div class="post-meta">
+            <span id="postCat">Categoría</span>
+            <span>•</span>
+            <span id="postDate"></span>
+          </div>
+        </div>
+        <div class="post-body" id="postContent">Cargando...</div>
+        <div class="share">
+          <a id="shareFb" target="_blank" rel="noopener">Facebook</a>
+          <a id="shareTw" target="_blank" rel="noopener">Twitter</a>
+          <a id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="shareMail" target="_blank" rel="noopener">Email</a>
+        </div>
+      </section>
+      <aside class="post-media">
+        <img id="postImage" src="" alt="Imagen del post"/>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container copyright">© 2025 Piel Canela | Demo</div>
+  </footer>
+
+  <script src="post.js"></script>
+</body>
+</html>
